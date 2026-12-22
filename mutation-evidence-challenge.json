@@ -1,0 +1,232 @@
+{
+  "recordedAt": "2026-12-22T20:52:38.381Z",
+  "testFile": "src/challenge/puf-prediction.test.ts",
+  "sourceSha256": "64d8aed7fe085efed28bcc6d7b486fc1e61fd7771c7404ccbd45df3220a6cd3b",
+  "baselineArtifactSha256": "bfb17c6f9950ede9a8f0a38083c8522983fecd14b34a9c34ecff9b2e2f3f212c",
+  "restoredArtifactSha256": "bfb17c6f9950ede9a8f0a38083c8522983fecd14b34a9c34ecff9b2e2f3f212c",
+  "mutations": [
+    {
+      "name": "one right answer fewer is enough",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "a105ea6ea2d76713adc48987d531eca69cc89960ee06efa41d96e1a9c2a25fc7",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "the constant answer is not consulted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "b4aae248640891ce7724731017db5d3da5deecca3227611cd432e9fe974534ed",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "matching the constant answer counts as beating it",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "037bd4c04f333302ba72242ebd3cb38dcdaf882ee274b01936ebd58f7b67382d",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "enough right answers are dropped from the win",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "d662badf8a42d171ca5b082c12d9412d6081c34da8154d5fc440087c320a036d",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "beating the constant answer is dropped from the win",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "7da3a26e178721cbe15f8203755fd521f555cd1c5abc01ed924c531c5f3fcc2d",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "the constant answer counts the less common response",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "fb671e090af62750a9bf02b8b608c3d658eaf7f8cb3c304a0eec9e75847308e4",
+      "failedTest": "needs 950 right and more than a constant answer, each on its own"
+    },
+    {
+      "name": "answers are compared with the next challenge's response",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "394a546ef278075d9738adfd86cb3c76baef80456e8b2f7a9d17ab88adb31be1",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "a lower threshold than the page says",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "30ed258e8cd205c9a5f6c34a3d220a2552776bab785ba4398e78aad9c9be6cc3",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "fewer CRPs than the page says",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "1b4c4cdb6f3b5df2b4b3deff70df2aa3ff2e519129b001727565221303d04888",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "fewer fresh challenges than the page says",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "b25a55ec84e9bbc4ed81e2a5d5e62eba280a78fd373f372b0e280e91b46c76db",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "a chip with fewer stages",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "7758cb856a4b3ed622d174c6d5b2b9ba28d1b79780bd9adc2a903e574fdeaa85",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "9ac07d9458077c415dbccd98504bc68117686f2e124d70524aa072488d90aa23",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "38e80ce4dbf26f7fdc9beb193ac0b93b27d929db56cb8c4f131efce54b57ffa8",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "the XOR exercise gets one chain",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "4835dd7420c9b8bcd92a72d8fccce1765274836d82dd3a13081087cb4684f660",
+      "failedTest": "the XOR chip: the same linear model stays far below 95%"
+    },
+    {
+      "name": "every game has the same delays",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "8e178a122ef8f9d62abb679721e2b4da9f9172a2266ddb35e89458b65e7dc765",
+      "failedTest": "gives every game a new chip and new challenges, none of them among its CRPs"
+    },
+    {
+      "name": "every game has the same challenges",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "3bc76360e39b742f0e6d7b0199a29e4e60ae5d47a44d4cb6706e6cf8f06fd2ab",
+      "failedTest": "gives every game a new chip and new challenges, none of them among its CRPs"
+    },
+    {
+      "name": "the fresh challenges are CRPs",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "6745600ae2cacc5c1ab688c8491d79f793948754087357ccced3e2a671fd9881",
+      "failedTest": "gives every game a new chip and new challenges, none of them among its CRPs"
+    },
+    {
+      "name": "the chip has noise",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "0d20531011572d923737b4baa21310366842a1b637acdc2c88e622680c0d744a",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "challenge numbers are written MSB-first",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "fe60c4bc3d959a24aae0e60ba1f4833361844f2f5e9cb1275ceaa703c406dc03",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "the stage count is wrong",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "6eda4aa911bed727bcbd96df115485d941a8aa4d87176b406c2754ccf63575eb",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "the judge uses responses to other challenges",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "38c60f91ba0976780acf9eaabcee3a039f9e9b7f2a15c5918a243400c33d2f4c",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "the CRP responses are withheld",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "b2ae12dce89150cc75e740aa94ad31a5a55127f49f46bcba1fbe4a83c7888b07",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "the CRP challenges are out of order",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "bf34f7fd3842e328caab97df213749f8dd272030104390638c990163755247c6",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "the fresh challenges shown are not the ones judged",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "52d8c54f44114d727a7d4baa6c8cfba50ea53bb41e3556e9ac77b9a2e37f7c93",
+      "failedTest": "reproduces the fixture: the same challenges, responses and judgements"
+    },
+    {
+      "name": "info() also gives away the fresh responses",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "e53c749f61119689547edaf543afc99e53bd829e213bf4fef8f5513ce5b4de52",
+      "failedTest": "pins the game sizes, the threshold and what info() discloses"
+    },
+    {
+      "name": "a list is accepted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "9b29b3ac3dc16321a956b0d42814f00cb60ebb0d7296beb7a75c7d1b5dcca990",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "text is accepted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "7d112803c9ce7fdcdf2fe5d1dded73548ac758607c5ea0bdfa19e46d94a61488",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "a short answer is accepted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "a12f548ae155c86d835350b1f5f625b5c3788ce34c308c18abdeb1a26b2a7dd8",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "a long answer is accepted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "5501091b4dcc2a7979e9d9d5504b2061f603971c5c931804fc9034aad19ecf7e",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer that is not bytes is read as bytes",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "4d9bfd0b2e75298b2c3c2db0490ae5b1897448c174657e6a843d8f5b178d02cd",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "the hint for the character \"1\" is lost",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "346f66187966fcaa0eacbc20da7ae865d39a05c3890bc7035328f3d073b3e800",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "any byte value is accepted",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "6fa4396b896439ac5bb6146e70c845c51011a2680da68ccd8d27a348369a4323",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "d4190bcefa22ad407dfd5cfc035f47a6852f764b25e049d4771a8e9696ab595e",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a byte other than 0 or 1, an argument to info() or too many calls"
+    },
+    {
+      "name": "the explanation names the wrong condition first",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "1c66e0261c352c84c402a48152c73d0f5914fa7c116b2edc1fe51f01469416d1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the XOR chip is named as the arbiter chip",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "80b6a83426ba9c8231fe00e4e478ab762452a7a795742ac04ba5a5e17a06a3d1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record gives the constant answer the student's count",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "078e1d6c39611affc8a3eecc5a449a1d935b1c3b69a69c5e3b1a5a7ce7c480c3",
+      "failedTest": "records the counts with the result"
+    },
+    {
+      "name": "the record keeps the threshold instead of the count",
+      "file": "src/challenge/puf-prediction.ts",
+      "artifactSha256": "64b47029194032a83f987050acc443be8b2eed80fb604a2ac0967c66a266311e",
+      "failedTest": "records the counts with the result"
+    }
+  ],
+  "allKilled": true
+}

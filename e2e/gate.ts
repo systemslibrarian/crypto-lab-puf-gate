@@ -218,7 +218,11 @@ export async function assertListSemantics(page: Page): Promise<void> {
 export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The Python runner's sandboxed frame has no localStorage: set the theme in the page itself only.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   await assertThisLab(page, '.');
   expect(
     await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
@@ -230,7 +234,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
 
   await expect(page.locator('a.cl-skip-link')).toHaveAttribute('href', '#app');
   await expect(page.locator('#app')).toHaveCount(1);
@@ -253,6 +257,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
+  // The Challenge tab holds only its mount point until it is first opened.
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
   await expect(page.locator('details[open]')).toHaveCount(0);
 
   await settle(page);
@@ -734,4 +741,20 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await openTab(page, /XOR hardening/, '#panel-xor');
   await page.locator('#xor-l').focus();
   await scanAt('a select focused');
+
+  // ── The Challenge: arrival, then every folded part open, once with a finished batch
+  //    and once with a run that stopped on an error. Neither program prints anything.
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await expect(page.locator('#challenge [data-challenge-part="title"]')).toBeVisible();
+  await scanAt('Challenge: arrival');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: a finished batch');
+  await page.locator('#student-code').fill('def predict(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped by an error');
 }

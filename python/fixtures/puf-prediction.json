@@ -1,0 +1,129 @@
+{
+  "source": "Computed for this Challenge from definitions only: the lab's delay model (README, Exact conventions) and its check-A weight rule, with SHA-256 from Python's hashlib. The 64-stage values reproduce the lab's published KAT (claims.md).",
+  "computed_with": "A separate Python script with exact integer arithmetic: weights are int32/2^31, so Delta * 2^31 is an exact integer; Phi by the product definition; no code from src/ or python/.",
+  "stages": 16,
+  "crp_count": 1500,
+  "fresh_count": 1000,
+  "weights_rule": "w_i = int32_be(SHA-256(ASCII 'puf-gate weight' || byte i)[0:4]) / 2^31; chain 1 uses i = 0..16, chain 2 uses i = 17..33",
+  "chain1_int32": [
+    411259133,
+    -34882921,
+    -1435028972,
+    -1779785880,
+    -2051957540,
+    1030017032,
+    619470201,
+    1115530295,
+    -2003358999,
+    -61426869,
+    1729915978,
+    470455998,
+    1908449672,
+    -710437321,
+    -1984257134,
+    -1183184693,
+    1932165820
+  ],
+  "chain2_int32": [
+    -1869815441,
+    1025097069,
+    -1720010521,
+    -1728947676,
+    -999872640,
+    1492565398,
+    -1125176694,
+    1386171048,
+    -1464934149,
+    -1334620869,
+    -48703299,
+    1868558624,
+    -352980024,
+    150255938,
+    -1132804659,
+    -1862919610,
+    1059426612
+  ],
+  "hash_rule": "The sha256 values are over each challenge written as 2 bytes, little-endian, one after the other, and over the responses as one byte (0 or 1) each.",
+  "challenge_rule": "Concatenate SHA-256(ASCII 'puf-gate challenge stream' || uint32_be(b)) for b = 0, 1, 2, ...; each challenge takes the next 2 bytes (little-endian; bit i is c_i). Repeats are skipped. The first 1500 distinct are the CRP challenges; the next 1000 that are new and not among them are the fresh challenges.",
+  "challenges_sha256": "0e29ece201a4d7d27ea825eb9790eef02124d784dc13931318da695b8dd95b2f",
+  "fresh_sha256": "4555b242421ee0873d239049db598f4e9aed0939726a3f4ee808579ec378fab7",
+  "first_challenges": [
+    {
+      "challenge_hex": "2d1e",
+      "challenge_int": 7725,
+      "bits_c0_to_c15": "1011010001111000",
+      "phi_signs": "+--+--++++-+-++++",
+      "delta_times_2_31": -4320082698,
+      "response": 1
+    },
+    {
+      "challenge_hex": "03a7",
+      "challenge_int": 42755,
+      "bits_c0_to_c15": "1100000011100101",
+      "phi_signs": "-+-------+-+++--+",
+      "delta_times_2_31": 9035704958,
+      "response": 0
+    },
+    {
+      "challenge_hex": "806c",
+      "challenge_int": 27776,
+      "bits_c0_to_c15": "0000000100110110",
+      "phi_signs": "--------+++-++-++",
+      "delta_times_2_31": 5251303376,
+      "response": 0
+    },
+    {
+      "challenge_hex": "ef2b",
+      "challenge_int": 11247,
+      "bits_c0_to_c15": "1111011111010100",
+      "phi_signs": "-+-+--+-+-++--+++",
+      "delta_times_2_31": -2439867060,
+      "response": 1
+    }
+  ],
+  "arbiter": {
+    "responses_sha256": "9476beaca9c6e213e0c09f8244bfb7e6af4ae4597c4c9351b3fa3deddd8cb0c8",
+    "responses_ones": 533,
+    "fresh_truth_sha256": "271be9973e55343cb80426093bd545c70f596959b449f399377fa6a0ce5f8921",
+    "fresh_truth_ones": 372
+  },
+  "xor_arbiter": {
+    "responses_sha256": "61288c6ea4f4c4077240f9bf8d0466942fe438f29189e465167ca17c20df4c35",
+    "responses_ones": 424,
+    "fresh_truth_sha256": "7dc39d8352e396768a7e58a6bd78d91037430fa29dd2ae3a7fe8cbd2970711cf",
+    "fresh_truth_ones": 313
+  },
+  "judging": {
+    "all_zero_correct": 628,
+    "truth_correct": 1000,
+    "first_50_flipped_correct": 950,
+    "first_51_flipped_correct": 949
+  },
+  "flat_chip": {
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "note": "Only the constant weight w_16 is set (positive), so every response is 0: all-zero predictions are 1000 right and still lose, because they only match the constant answer."
+  },
+  "kat64_delta": {
+    "all_zero": -1.798473,
+    "all_one": 2.683968,
+    "alternating": 1.769958
+  }
+}

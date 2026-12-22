@@ -8,6 +8,8 @@ Browser-based physical unclonable functions — an arbiter PUF and its XOR-arbit
 
 A physical unclonable function (PUF) answers challenges with bits that depend on manufacturing variation. This lab simulates the **arbiter PUF** in the **additive linear delay model** that Rührmair et al. used in "Modeling Attacks on Physical Unclonable Functions" (ACM CCS 2010): a 64-stage chain with a hidden delay vector w of 65 reals, a feature map Φ(c), and the response given by the sign of Δ = w · Φ(c). It then attacks it the way the paper does — **logistic regression trained with RProp** on collected challenge–response pairs (CRPs) — and the **XOR arbiter PUF** with the paper's product model, f = ∏ (w_i · Φ(c)).
 
+In the **Challenge** tab, students write this attack themselves in Python: learn a 16-stage chip from 1,500 challenge–response pairs, predict its responses to 1,000 fresh challenges, and see the same program fail on a 2-XOR chip.
+
 What is real: the machine learning, the measurements, and every number on the page. What is modelled: the chip itself — there is no hardware, and the simulated chip follows the delay model exactly, which real silicon does only closely. The device keeps its weights in a private field; the attacker modules receive only challenges and response bits. **Not production software — a teaching demo**, and no claim about any commercial product.
 
 ### Exact conventions
@@ -26,6 +28,44 @@ What is real: the machine learning, the measurements, and every number on the pa
 4. **Modeling attack** — train a clone in a worker; held-out accuracy on 10,000 fresh challenges with a 95% interval, the training accuracy and the majority baseline beside it, and accuracy plotted against N.
 5. **XOR hardening** — 2-, 3- and 4-XOR arbiter PUFs against the linear learner and against the product model, with CRPs, iterations, restarts and time, and a 20-second budget.
 6. **What this means** — PUFs for key storage (with a fuzzy extractor) versus PUFs for CRP authentication, and why modeling attacks hit the second.
+7. **Challenge** — write the learner yourself in Python, in the page, and measure how often it predicts a fresh chip.
+
+## Challenge: Predict the Chip in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-puf-gate/#challenge) lets
+students write and run Python in the page. It is at intermediate level and has two exercises.
+
+| Exercise | The chip | Expected result for the worked program (one linear rule on Φ(c)) |
+| --- | --- | --- |
+| Predict an arbiter PUF | one 16-stage arbiter chain | wins every game, about 98% to 99% right |
+| Run the same program on a 2-XOR arbiter PUF | two chains on the same challenge, responses XORed | wins no game, usually 50% to 75% right |
+
+Every game makes a new chip with the lab's own `Device`, new Gaussian delays (from
+`crypto.getRandomValues`) and no noise, and new challenges with the lab's `splitExperiment`, so
+no fresh challenge is among the CRPs. The program `predict(oracle)` calls `oracle.info()` (free,
+up to 8 times per game) and receives a dictionary: `"stages"` (16), `"challenges"` (a list of
+1,500 challenges, each a whole number from 0 to 65535 whose bit i is c_i), `"responses"` (the
+chip's response to each, 0 or 1) and `"fresh"` (a list of 1,000 fresh challenges). It returns
+bytes with one value, 0 or 1, for each fresh challenge. A game is won only when both are true:
+
+1. At least 950 of the 1,000 answers equal the chip's response (95%, the lab's clone threshold).
+2. That is more than always giving the more common response would get.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+The worked solution, an averaged perceptron on Φ(c), wins every game of the first exercise. The
+starter wins none, and neither does the same program on the raw challenge bits (usually about 60% right).
+The same solution loses every game on the 2-XOR chip: the XOR of two linear threshold functions
+is usually not one, so a linear model is the wrong tool there, which says nothing about security.
+Guessing reaches 950 of 1,000 with probability about 10^-216. An exception, a wrong return type
+or a timeout stops the run as an error and is never counted as a win. The chip has 16 stages,
+not 64, so that a learner in plain Python finishes quickly in the browser.
+
+The rules of the game are in `src/challenge/puf-prediction.ts`. The panel and its Python
+runtime (Pyodide, served from this site) load only when the Challenge tab first opens.
+
+**Python kit.** The panel links to `puf-gate-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -55,9 +95,10 @@ Physical uniqueness does not make challenge responses unpredictable. If its resp
 ```bash
 npm ci
 npm run dev          # http://localhost:5173/crypto-lab-puf-gate/
-npm test             # unit tests and KATs (Vitest)
-npm run test:e2e:all # accessibility gate + claims suite (Playwright, builds first)
+npm test             # Python kit tests, then unit tests and KATs (Vitest)
+npm run test:e2e:all # accessibility gate + claims suite + Challenge (Playwright, builds first)
 npm run test:mutations
+npm run test:challenge-mutations
 ```
 
 ## Related Demos
@@ -69,17 +110,24 @@ npm run test:mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 23 tests**, including:
+- **Unit tests (Vitest): 33 tests**, 10 of them for the Challenge, including:
   - A. Model KAT (LSB-first): w_0, w_64, the three Δ values and responses, and 582 ones among the 1,000 KAT challenges — each also recomputed through Φ by the product definition.
   - B. Φ by products equals Φ by the recurrence on 1,000 random challenges; Φ_64 = 1.
   - C. Learnability: on the check-A device with noise off, 2,000 seeded CRPs give **97.60%** on 10,000 fresh seeded challenges (95% CI 97.28–97.88%); accuracy recomputed on the test set only; disjoint training and test sets.
   - XOR: the device XORs its chains; the product model learns a seeded 2-XOR device from 5,000 CRPs (≥ 95% held out).
   - Invariant 1: the device exposes no weights; no attack module imports the device or a weight generator.
   - E. Fail-closed: N = 0 refused; a constant device matched the baseline, not beaten; heavy noise judged against repeatability; a 4-XOR run stopped by the budget reported as such.
+  - Challenge: the fixture reproduced, the lab's logistic regression on Φ winning fresh games and the same learner on raw bits losing, the XOR chip, fresh randomness, each win condition on its own, every explanation, misuse and the record.
+- **Python kit: 13 tests** for the kit's own separate Python version of the game, including the fixture and the lab's 64-stage KAT values.
 - **Claims suite (Playwright): 10 tests** — the KAT values printed by the delay model, recomputed with node:crypto; the Φ strip after one flip; the negative claim in its fixture (§4.1d); N = 0; the constant device; heavy noise; two retirements; repeatability; the XOR linear learner named the wrong tool.
+- **Challenge (Playwright, in the claims project): 17 tests** that run real Python in the page: the solution, starter and control, the XOR exercise, misuse and errors, shared links, the tab and its links, the quick reference, a failed load, and axe with reflow at 1280, 380 and 320 px.
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
+- **Challenge mutations: 37 deliberate mistakes** in the rules of the Challenge, applied one at a time by `npm run test:challenge-mutations`. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
 - **Mutation ledger: 14 of 14 killed** — the brief's six (prefix products; Φ_k omitted; training and test sets sharing challenges; accuracy on the training set; XOR responses ORed; the attacker given w), the two §4.1d bites, a retirement, the device ignoring its noise, the attack running on zero CRPs, the baseline ignored, the gradient sign flipped, and the accessibility gate. Run by `scripts/mutate.mjs`; its record is `mutations/observed.json`.
-- **Accessibility gate:** axe-core WCAG 2.1 A/AA plus arithmetic contrast, non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state at desktop and phone width. Zero violations.
+- **Accessibility gate:** axe-core WCAG 2.1 A/AA plus arithmetic contrast, non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state at desktop and phone width, including the Challenge tab after a finished batch and after an error. Zero violations.
+- **Size budget:** the exhibits keep 35 kB of JavaScript (page and worker) and 10 kB of CSS, gzip. The Challenge loads with its tab and has its own limits: 30 kB JavaScript, 5 kB CSS and 12 kB for the Python loader.
+
+`python/fixtures/puf-prediction.json` holds the challenges, responses and judgements that the page and the kit must both reproduce. They were computed with a separate Python script using hashlib and exact integer arithmetic, not with this lab's code.
 
 ## Claim-to-evidence table
 

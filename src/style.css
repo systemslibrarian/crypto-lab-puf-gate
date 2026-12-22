@@ -176,7 +176,7 @@ body {
 
 /* ---------- output / fields ---------- */
 .output { display: grid; gap: 1rem; margin-top: 0.5rem; }
-.field { display: grid; gap: 0.2rem; }
+.field:where(:not(#challenge *)) { display: grid; gap: 0.2rem; }
 .field-label { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
 .field-sub { font-weight: 400; }
 .field-value {
@@ -230,7 +230,7 @@ body {
 .both-sides-eq { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
 
 /* ---------- verdicts (icon + text + color) ---------- */
-.verdict {
+.verdict:where(:not(#challenge *)) {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -351,7 +351,7 @@ body {
 .plain-list li { color: var(--text); }
 .chip-list { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.45rem; }
 .readout p { margin: 0.45rem 0; }
-.panel h3 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; }
+.panel h3:where(:not(#challenge *)) { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; }
 
 /* ---------- metric tone chips (icon + words + colour) ---------- */
 .tone {
@@ -387,7 +387,7 @@ body {
 fieldset.controls, fieldset.control { margin: 0; }
 fieldset.control { border: 0; padding: 0; }
 legend { font-weight: 600; font-size: 0.9rem; }
-.panel h4 { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
+.panel h4:where(:not(#challenge *)) { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
 /* ---------- PUF: bits, Φ strip, Δ bar, curve ---------- */
 .bit-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; max-width: 46rem; }
 .bit { font-family: var(--mono); font-size: 0.85rem; padding: 0.35rem 0; border: 1px solid var(--control-border); border-radius: 5px; background: var(--surface); color: var(--text); cursor: pointer; min-width: 0; }
@@ -472,3 +472,45 @@ legend { font-weight: 600; font-size: 0.9rem; }
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet, loaded with the tab) ----
+   The lab's own rules for .field, .verdict and .panel h3/h4 skip the panel (see :where above).
+   The callout is styled here too, because the shared stylesheet arrives only with the tab. */
+.challenge-callout { border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.65rem 1rem; margin: 0 0 1rem; background: color-mix(in oklab, var(--accent) 8%, var(--bg)); }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 14%, var(--surface));
+  --student-alarm: var(--bad-text);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 15%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 16%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* Clears the sticky top bar when a link scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+  border-radius: var(--radius);
+}
+#challenge.student-workspace { padding: 1rem 1.1rem; border: 1px solid var(--border); }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+.challenge-load-error { margin: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--bad); border-radius: 8px; background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--text); }
