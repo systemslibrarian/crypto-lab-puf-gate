@@ -101,13 +101,6 @@ npm run test:mutations
 npm run test:challenge-mutations
 ```
 
-## Related Demos
-
-- [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/) — the fuzzy extractor that turns noisy PUF readings into a stable key.
-- [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/)
-- [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/)
-- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)
-
 ## Build & Verify
 
 - **Unit tests (Vitest): 33 tests**, 10 of them for the Challenge, including:
@@ -170,8 +163,27 @@ Real hardware; ring-oscillator, SRAM and optical PUFs (named, not built); feed-f
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original silicon PUF paper.** B. Gassend, D. Clarke, M. van Dijk, S. Devadas. Silicon Physical Random Functions. 9th ACM Conference on Computer and Communications Security (CCS), pp. 148–160, 2002. [doi:10.1145/586110.586132](https://doi.org/10.1145/586110.586132). Introduces the physical random function (PUF), argues that a complex integrated circuit can be one, and shows on FPGAs that individual chips can be authenticated reliably despite environmental variation: the idea Exhibit 1 starts from.
+- **Arbiter PUFs in silicon.** D. Lim, J. W. Lee, B. Gassend, G. E. Suh, M. van Dijk, S. Devadas. Extracting Secret Keys From Integrated Circuits. IEEE Transactions on Very Large Scale Integration (VLSI) Systems 13(10), pp. 1200–1205, 2005. [doi:10.1109/tvlsi.2005.859470](https://doi.org/10.1109/tvlsi.2005.859470). Fabricates arbiter PUFs in custom silicon and measures how well they tell chips apart and how reliably they answer across temperature and supply voltage: the delay chain Exhibit 2 simulates and the uniqueness and reliability Exhibit 3 measures.
+- **Evaluation of PUFs cast in silicon.** S. Katzenbeisser, Ü. Kocabaş, V. Rožić, A.-R. Sadeghi, I. Verbauwhede, C. Wachsmann. PUFs: Myth, Fact or Busted? A Security Evaluation of Physically Unclonable Functions (PUFs) Cast in Silicon. Cryptographic Hardware and Embedded Systems (CHES), pp. 283–301, 2012. [doi:10.1007/978-3-642-33027-8_17](https://doi.org/10.1007/978-3-642-33027-8_17). A security evaluation of PUFs as built in silicon rather than simulated, to set beside the modelled devices whose reliability and uniqueness Exhibit 3 measures.
+- **Modeling attack on arbiter and XOR arbiter PUFs.** U. Rührmair, F. Sehnke, J. Sölter, G. Dror, S. Devadas, J. Schmidhuber. Modeling Attacks on Physical Unclonable Functions. 17th ACM Conference on Computer and Communications Security (CCS), pp. 237–249, 2010. [doi:10.1145/1866307.1866335](https://doi.org/10.1145/1866307.1866335). Learns, from collected challenge–response pairs, a program that behaves like the PUF on almost all challenges, using logistic regression and evolution strategies, and so breaks arbiter PUFs of any size and XOR arbiter PUFs up to a given size: the attack Exhibits 4 and 5 run and the Challenge asks you to write.
+- **Modeling attacks on silicon data.** U. Rührmair, J. Sölter, F. Sehnke, X. Xu, A. Mahmoud, V. Stoyanova, G. Dror, J. Schmidhuber, W. Burleson, S. Devadas. PUF Modeling Attacks on Simulated and Silicon Data. IEEE Transactions on Information Forensics and Security 8(11), pp. 1876–1891, 2013. [doi:10.1109/tifs.2013.2279798](https://doi.org/10.1109/tifs.2013.2279798). Extends the 2010 attacks and repeats them on over four million CRPs from FPGA and ASIC arbiter and XOR arbiter PUFs, with results very close to those on simulated CRPs: the evidence for real chips that this lab, whose chip follows the delay model exactly, cannot give.
+- **Insecurity of XOR arbiter PUFs.** G. T. Becker. The Gap Between Promise and Reality: On the Insecurity of XOR Arbiter PUFs. Cryptographic Hardware and Embedded Systems (CHES), pp. 535–555, 2015. [doi:10.1007/978-3-662-48324-4_27](https://doi.org/10.1007/978-3-662-48324-4_27). As its title says, on the gap between the promised and the real security of XOR arbiter PUFs, the hardening Exhibit 5 tests; read it before taking a run that is not learned within the budget as evidence of security.
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/)
+- [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/)
+- [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/)
+- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)
+
+<!-- END GENERATED RELATED DEMOS -->

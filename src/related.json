@@ -1,0 +1,6 @@
+[
+  { "id": "drift-key", "title": "Drift Key" },
+  { "id": "attestation-gate", "title": "Attestation Gate" },
+  { "id": "power-trace", "title": "Power Trace" },
+  { "id": "model-breach", "title": "Model Breach" }
+]

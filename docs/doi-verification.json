@@ -17,6 +17,119 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1145/586110.586132",
+      "title": "Silicon Physical Random Functions",
+      "authors": [
+        "Blaise Gassend",
+        "Dwaine Clarke",
+        "Marten van Dijk",
+        "Srinivas Devadas"
+      ],
+      "year": 2002,
+      "venue": "9th ACM Conference on Computer and Communications Security (CCS 2002)",
+      "pages": "148–160",
+      "catalogId": "CL19019",
+      "citation": "B. Gassend, D. Clarke, M. van Dijk, S. Devadas. Silicon Physical Random Functions. 9th ACM Conference on Computer and Communications Security (CCS), pp. 148–160, 2002.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/586110.586132"
+    },
+    {
+      "doi": "10.1109/tvlsi.2005.859470",
+      "title": "Extracting Secret Keys From Integrated Circuits",
+      "authors": [
+        "Daihyun Lim",
+        "Jae W. Lee",
+        "Blaise Gassend",
+        "G. Edward Suh",
+        "Marten van Dijk",
+        "Srinivas Devadas"
+      ],
+      "year": 2005,
+      "venue": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems 13(10)",
+      "pages": "1200–1205",
+      "catalogId": "CL19011",
+      "citation": "D. Lim, J. W. Lee, B. Gassend, G. E. Suh, M. van Dijk, S. Devadas. Extracting Secret Keys From Integrated Circuits. IEEE Transactions on Very Large Scale Integration (VLSI) Systems 13(10), pp. 1200–1205, 2005.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tvlsi.2005.859470"
+    },
+    {
+      "doi": "10.1007/978-3-642-33027-8_17",
+      "title": "PUFs: Myth, Fact or Busted? A Security Evaluation of Physically Unclonable Functions (PUFs) Cast in Silicon",
+      "authors": [
+        "Stefan Katzenbeisser",
+        "Ünal Kocabaş",
+        "Vladimir Rožić",
+        "Ahmad-Reza Sadeghi",
+        "Ingrid Verbauwhede",
+        "Christian Wachsmann"
+      ],
+      "year": 2012,
+      "venue": "Cryptographic Hardware and Embedded Systems (CHES 2012), Lecture Notes in Computer Science",
+      "pages": "283–301",
+      "catalogId": "EP2012-0557",
+      "citation": "S. Katzenbeisser, Ü. Kocabaş, V. Rožić, A.-R. Sadeghi, I. Verbauwhede, C. Wachsmann. PUFs: Myth, Fact or Busted? A Security Evaluation of Physically Unclonable Functions (PUFs) Cast in Silicon. Cryptographic Hardware and Embedded Systems (CHES), pp. 283–301, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-33027-8_17",
+      "catalogNote": "The catalog row is the extended ePrint version (2012/557, title ending \"(Extended Version)\") and carries the CHES 2012 DOI; the published title is cited. OpenAlex holds no abstract, so the note keeps to the title."
+    },
+    {
+      "doi": "10.1145/1866307.1866335",
+      "title": "Modeling Attacks on Physical Unclonable Functions",
+      "authors": [
+        "Ulrich Rührmair",
+        "Frank Sehnke",
+        "Jan Sölter",
+        "Gideon Dror",
+        "Srinivas Devadas",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 2010,
+      "venue": "17th ACM Conference on Computer and Communications Security (CCS 2010)",
+      "pages": "237–249",
+      "catalogId": "EP2010-0251",
+      "citation": "U. Rührmair, F. Sehnke, J. Sölter, G. Dror, S. Devadas, J. Schmidhuber. Modeling Attacks on Physical Unclonable Functions. 17th ACM Conference on Computer and Communications Security (CCS), pp. 237–249, 2010.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1866307.1866335"
+    },
+    {
+      "doi": "10.1109/tifs.2013.2279798",
+      "title": "PUF Modeling Attacks on Simulated and Silicon Data",
+      "authors": [
+        "Ulrich Rührmair",
+        "Jan Sölter",
+        "Frank Sehnke",
+        "Xiaolin Xu",
+        "Ahmed Mahmoud",
+        "Vera Stoyanova",
+        "Gideon Dror",
+        "Jürgen Schmidhuber",
+        "Wayne Burleson",
+        "Srinivas Devadas"
+      ],
+      "year": 2013,
+      "venue": "IEEE Transactions on Information Forensics and Security 8(11)",
+      "pages": "1876–1891",
+      "catalogId": "EP2013-0112",
+      "citation": "U. Rührmair, J. Sölter, F. Sehnke, X. Xu, A. Mahmoud, V. Stoyanova, G. Dror, J. Schmidhuber, W. Burleson, S. Devadas. PUF Modeling Attacks on Simulated and Silicon Data. IEEE Transactions on Information Forensics and Security 8(11), pp. 1876–1891, 2013.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tifs.2013.2279798"
+    },
+    {
+      "doi": "10.1007/978-3-662-48324-4_27",
+      "title": "The Gap Between Promise and Reality: On the Insecurity of XOR Arbiter PUFs",
+      "authors": [
+        "Georg T. Becker"
+      ],
+      "year": 2015,
+      "venue": "Cryptographic Hardware and Embedded Systems (CHES 2015), Lecture Notes in Computer Science",
+      "pages": "535–555",
+      "catalogId": "CL22056",
+      "citation": "G. T. Becker. The Gap Between Promise and Reality: On the Insecurity of XOR Arbiter PUFs. Cryptographic Hardware and Embedded Systems (CHES), pp. 535–555, 2015.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48324-4_27",
+      "catalogNote": "OpenAlex holds no abstract, so the note keeps to the title."
     }
   ]
 }
