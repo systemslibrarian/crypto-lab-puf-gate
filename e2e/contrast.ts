@@ -620,10 +620,12 @@ export async function auditContrast(
      *
      * Every `aria-hidden` element on this page is an icon span rendered by the
      * UI helpers: the `.verdict-icon` on each verdict and the `.tone-icon`
-     * (✓ / ⚠ / •) inside each metric chip — plus the shared header's two SVG
-     * marks, which carry no text. Each glyph duplicates the words directly
-     * beside it, but each is painted in a SEMANTIC ink (`--ok-text`,
-     * `--bad-text`, `--alarm-text`) on a `color-mix()` tint, which is why
+     * (✓ / ⚠ / •) inside each metric chip — plus the `.exhibit-strip-num`
+     * ordinal (01 … 07) inside each tab, which the tab's title names on its
+     * own, and the shared header's two SVG marks, which carry no text. Each
+     * glyph duplicates the words directly beside it, but the icons are
+     * painted in a SEMANTIC ink (`--ok-text`, `--bad-text`, `--alarm-text`)
+     * on a `color-mix()` tint, which is why
      * `scan()` runs the whole `aria-hidden` set through this walk with the
      * exemption lifted rather than arguing any of them is merely decorative.
      *

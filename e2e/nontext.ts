@@ -11,11 +11,12 @@ import type { Page } from '@playwright/test';
  *
  * IN THIS LAB the control-boundary half is the live one. `src/style.css` has
  * the boundary token — `--control-border` — applied to `.mono-input`, the
- * styled `.select` (which draws its own chevron and so needs its own edge),
- * the base `.btn` and the hovered `.tab-btn`. Tokens are discarded by
- * overrides, and that is what this oracle exists to measure rather than
- * trust: `.btn-primary` and `.tab-btn.active` paint an `--accent` fill and
- * take `--accent-ink` as their edge, the metric chips draw a semantic border
+ * styled `.select` (which draws its own chevron and so needs its own edge)
+ * and the base `.btn`; the exhibit-strip tabs draw a top and a left line in
+ * `--strip-line`, that token lifted toward `--text-dim`. Tokens are discarded
+ * by overrides, and that is what this oracle exists to measure rather than
+ * trust: `.btn-primary` paints an `--accent` fill and
+ * takes `--accent-ink` as its edge, the metric chips draw a semantic border
  * on a `color-mix()` tint, and the `aria-invalid` recolouring of the input
  * mask and the editor only appears in states the drive reaches.
  *
@@ -494,19 +495,17 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
       // delineated by one side only — elsewhere in this fleet that reported
       // 1.12:1 for a selected tab whose entire boundary was a 3px
       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
-      // This lab's tabs happen to paint all four sides today; the per-side
-      // walk is what keeps that an implementation detail rather than a
-      // load-bearing assumption.
+      // This lab's strip tabs paint a top and a left side, and the selected
+      // one a 3px accent bottom; the per-side walk is what judges each of
+      // those edges rather than the top alone.
       //
       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
       // transparent` is a layout spacer, not a delineator — it reserves the
-      // 1px a coloured state will later occupy so nothing shifts. This page
-      // uses exactly that on `.tab-btn`, whose ACTIVE state fills the border
-      // in with `--accent-ink`; counting the transparent spacer as a border
-      // would make the five unselected tabs — no fill, no painted edge,
-      // identified by their text alone, exactly the case the "is it trying to
-      // draw itself as a control?" test below exists to exclude — report
-      // 1.00:1 apiece.
+      // space a coloured state will later occupy so nothing shifts. This page
+      // uses exactly that on the strip's `.exhibit-strip-item`, whose SELECTED
+      // state fills its 3px bottom border in with `--accent`; counting the
+      // transparent spacer as a border would measure the unselected tabs by an
+      // edge nobody can see.
       const SIDES = ['top', 'right', 'bottom', 'left'] as const;
       const paintedSides = SIDES.filter((side) => {
         if (parseFloat(cs.getPropertyValue(`border-${side}-width`) || '0') <= 0) return false;

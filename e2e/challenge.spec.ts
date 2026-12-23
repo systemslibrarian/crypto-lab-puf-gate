@@ -59,7 +59,9 @@ test.describe('PUF Gate: the Challenge tab and the XOR exercise', () => {
     await page.goto('.');
     const tabs = page.locator('[role="tablist"] [role="tab"]');
     await expect(tabs).toHaveCount(7);
-    await expect(tabs.last()).toHaveText('Challenge');
+    // The strip numbers each tab; the number is aria-hidden, so the tab is named by its title alone.
+    await expect(tabs.last()).toHaveText('07 Challenge');
+    await expect(tabs.last()).toHaveAccessibleName('Challenge');
     await expect(tabs.last()).toHaveAttribute('aria-controls', 'panel-challenge');
     await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
     await expect(page.locator('#panel-challenge > #challenge')).toHaveCount(1);

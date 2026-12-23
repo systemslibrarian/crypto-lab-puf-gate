@@ -80,7 +80,14 @@ function selectTabByHand(key: PanelKey): void {
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTabByHand(tab.dataset.panel as PanelKey));
+    tab.addEventListener('click', (e) => {
+      const key = tab.dataset.panel as PanelKey;
+      selectTabByHand(key);
+      // A pointer click scrolls the panel's top to just under the sticky top bar
+      // (the panel's scroll-margin-top). Enter or Space on a focused tab (detail 0)
+      // leaves the page where it is, so the focused tab stays in view.
+      if (e.detail > 0) panelEl(key).scrollIntoView({ block: 'start' });
+    });
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
     tab.addEventListener('keydown', (e) => {
       let next = -1;

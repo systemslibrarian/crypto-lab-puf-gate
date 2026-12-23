@@ -153,12 +153,6 @@ Real hardware; ring-oscillator, SRAM and optical PUFs (named, not built); feed-f
 - D. Lim, J. W. Lee, B. Gassend, G. E. Suh, M. van Dijk, S. Devadas, "Extracting Secret Keys from Integrated Circuits", IEEE Trans. VLSI Systems 13(10), 2005 — https://doi.org/10.1109/TVLSI.2005.859470
 - S. Katzenbeisser, Ü. Kocabaş, V. Rožić, A.-R. Sadeghi, I. Verbauwhede, C. Wachsmann, "PUFs: Myth, Fact or Busted? A Security Evaluation of Physically Unclonable Functions (PUFs) Cast in Silicon", CHES 2012 — https://doi.org/10.1007/978-3-642-33027-8_17
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -187,3 +181,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
