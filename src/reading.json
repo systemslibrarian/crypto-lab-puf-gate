@@ -45,7 +45,7 @@
     "doi": "10.1007/978-3-662-48324-4_27",
     "catalogId": "CL22056",
     "checkedUtc": "2026-12-23",
-    "note": "As its title says, on the gap between the promised and the real security of XOR arbiter PUFs, the hardening Exhibit 5 tests; read it before taking a run that is not learned within the budget as evidence of security."
+    "note": "Argues, as its title says, that XOR arbiter PUFs, the hardening Exhibit 5 tests, are less secure in reality than they were promised to be: read it before taking a run that is not learned within the budget as evidence of security."
   },
   {
     "label": "SHA-2 component",
