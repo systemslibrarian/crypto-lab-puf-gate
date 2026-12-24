@@ -111,7 +111,7 @@ npm run test:challenge-mutations
   - Invariant 1: the device exposes no weights; no attack module imports the device or a weight generator.
   - E. Fail-closed: N = 0 refused; a constant device matched the baseline, not beaten; heavy noise judged against repeatability; a 4-XOR run stopped by the budget reported as such.
   - Challenge: the fixture reproduced, the lab's logistic regression on Φ winning fresh games and the same learner on raw bits losing, the XOR chip, fresh randomness, each win condition on its own, every explanation, misuse and the record.
-- **Python kit: 13 tests** for the kit's own separate Python version of the game, including the fixture and the lab's 64-stage KAT values.
+- **Python kit: 20 tests** for the kit's own separate Python version of the game, including the fixture and the lab's 64-stage KAT values.
 - **Claims suite (Playwright): 10 tests** — the KAT values printed by the delay model, recomputed with node:crypto; the Φ strip after one flip; the negative claim in its fixture (§4.1d); N = 0; the constant device; heavy noise; two retirements; repeatability; the XOR linear learner named the wrong tool.
 - **Challenge (Playwright, in the claims project): 17 tests** that run real Python in the page: the solution, starter and control, the XOR exercise, misuse and errors, shared links, the tab and its links, the quick reference, a failed load, and axe with reflow at 1280, 380 and 320 px.
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.

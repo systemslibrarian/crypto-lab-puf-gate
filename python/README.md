@@ -50,8 +50,7 @@ You win a game when both are true:
 2. That is more than always giving the more common response would get on these fresh challenges.
 
 A wrong return type, a wrong length, a byte other than 0 or 1, an argument to `info()` or a
-ninth call stops the game as an error. It is never counted as a win. On the page, your program
-also has 4 seconds per game. The kit does not stop a slow program, so check how long yours takes.
+ninth call stops the game as an error. It is never counted as a win.
 
 ## The two exercises
 
@@ -67,6 +66,10 @@ wrong tool for it. The XOR hardening tab on the page learns it with a different 
 `--exercise xor-arbiter` to play the second chip. It prints what happened in each game, then
 your success rate with a 95% interval. Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/arbiter.py`: a program for you to finish.
@@ -74,6 +77,7 @@ your success rate with a 95% interval. Add `--trials 20` to play more games.
   and, as expected, loses the second.
 - `oracle.py`: the simulated chip and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
